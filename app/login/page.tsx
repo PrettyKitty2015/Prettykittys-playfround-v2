@@ -29,16 +29,11 @@ export default function Login() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#09090D', color: '#F2EDF5' }}>
       <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '360px', padding: '2rem', textAlign: 'center' }}>
-        <h1 style={{
-          fontFamily: '"Great Vibes", cursive',
-          fontSize: '3.5rem',
-          background: 'linear-gradient(90deg, #A855F7, #9E092B)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          marginBottom: '1.5rem'
-        }}>
-          NightBite
-        </h1>
+        <img
+          src="https://apbydthwsxupxsqdumzl.supabase.co/storage/v1/object/public/character-images/IMG_0135.jpg"
+          alt="NightBite"
+          style={{ width: '100%', maxWidth: '320px', marginBottom: '1.5rem' }}
+        />
 
         <input
           type="email"
