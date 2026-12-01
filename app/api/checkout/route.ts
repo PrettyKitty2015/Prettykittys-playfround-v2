@@ -15,6 +15,7 @@ export async function POST(req: Request) {
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/profile?success=true`,
       cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/shop`,
+      managed_payments: { enabled: false }
     })
 
     return NextResponse.json({ url: session.url })
