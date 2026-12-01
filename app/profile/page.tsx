@@ -50,18 +50,21 @@ export default function Profile() {
 
     async function giveDailyCredits(userId: string) {
       const today = new Date().toISOString().split('T')[0]
-      const lastClaim = localStorage.getItem('lastCreditClaim')
-      if (lastClaim === today) return
 
       const { data } = await supabase
         .from('profiles')
-        .select('credits')
+        .select('credits, last_credit_date')
         .eq('id', userId)
         .single()
 
+      if (data?.last_credit_date === today) return
+
       const newCredits = (data?.credits || 0) + 50
-      await supabase.from('profiles').update({ credits: newCredits }).eq('id', userId)
-      localStorage.setItem('lastCreditClaim', today)
+      await supabase
+        .from('profiles')
+        .update({ credits: newCredits, last_credit_date: today })
+        .eq('id', userId)
+
       setCredits(newCredits)
     }
 
