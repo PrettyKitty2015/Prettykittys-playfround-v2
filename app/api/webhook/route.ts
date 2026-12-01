@@ -3,10 +3,6 @@ import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 export async function POST(req: Request) {
   const body = await req.text()
@@ -24,7 +20,12 @@ export async function POST(req: Request) {
     const userId = session.client_reference_id
     if (!userId) return NextResponse.json({ received: true })
 
-    const priceId = session.line_items?.data[0]?.price?.id
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    )
+
+    const priceId = session.line_items?.data?.[0]?.price?.id
 
     if (priceId === 'price_1UhupFEBwJQ9Nuhug9S4Agm3') {
       await supabase.rpc('add_credits', { user_id: userId, amount: 500 })
