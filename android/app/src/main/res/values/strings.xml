@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NightBite</string>
+    <string name="title_activity_main">NightBite</string>
+    <string name="package_name">com.prettykitty.nightbite</string>
+    <string name="custom_url_scheme">com.prettykitty.nightbite</string>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "/api/chat/route": "/api/chat",
+  "/_not-found/page": "/_not-found",
+  "/character/[id]/page": "/character/[id]",
+  "/chat/[id]/page": "/chat/[id]",
+  "/chats/page": "/chats",
+  "/create-reel/page": "/create-reel",
+  "/create/page": "/create",
+  "/edit/[id]/page": "/edit/[id]",
+  "/favorites/page": "/favorites",
+  "/login/page": "/login",
+  "/page": "/",
+  "/personas/page": "/personas",
+  "/profile/page": "/profile",
+  "/reels/page": "/reels",
+  "/story-chat/[title]/page": "/story-chat/[title]",
+  "/story/[title]/page": "/story/[title]"
+}
