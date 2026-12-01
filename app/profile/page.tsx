@@ -12,6 +12,7 @@ export default function Profile() {
   const [user, setUser] = useState<any>(null)
   const [profile, setProfile] = useState<any>(null)
   const [credits, setCredits] = useState(0)
+  const [characters, setCharacters] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
@@ -24,16 +25,24 @@ export default function Profile() {
       }
       setUser(session.user)
 
-      const { data } = await supabase
+      const { data: profileData } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', session.user.id)
         .single()
 
-      if (data) {
-        setProfile(data)
-        setCredits(data.credits || 0)
+      if (profileData) {
+        setProfile(profileData)
+        setCredits(profileData.credits || 0)
       }
+
+      const { data: chars } = await supabase
+        .from('characters')
+        .select('*')
+        .eq('creator_id', session.user.id)
+        .order('created_at', { ascending: false })
+
+      if (chars) setCharacters(chars)
 
       await giveDailyCredits(session.user.id)
       setLoading(false)
@@ -62,71 +71,98 @@ export default function Profile() {
   if (loading) return <div style={{ color: '#F2EDF5', padding: '2rem' }}>Loading...</div>
 
   return (
-    <div style={{ minHeight: '100vh', color: '#F2EDF5', padding: '1rem' }}>
-      {/* Back button */}
-      <button
-        onClick={() => router.back()}
-        style={{
-          background: 'transparent',
-          color: '#A855F7',
-          border: '1px solid #4B176D',
-          padding: '0.5rem 1rem',
-          borderRadius: '8px',
-          marginBottom: '1rem',
-          cursor: 'pointer'
-        }}
-      >
-        ← Back
-      </button>
-
-      <h1 style={{ color: '#A855F7', marginBottom: '0.5rem' }}>Profile</h1>
-
-      {/* Credits */}
+    <div style={{ minHeight: '100vh', color: '#F2EDF5', background: '#09090D' }}>
       <div style={{
-        background: '#151219',
-        border: '1px solid #4B176D',
-        borderRadius: '12px',
-        padding: '1rem',
-        marginBottom: '1.5rem',
-        display: 'inline-block'
+        height: '180px',
+        background: profile?.banner_url
+          ? `url(${profile.banner_url}) center/cover`
+          : 'linear-gradient(135deg, #4B176D, #9E092B)',
+        position: 'relative'
       }}>
-        <p style={{ margin: 0, fontSize: '1.1rem' }}>
-          Credits: <strong style={{ color: '#9E092B' }}>{credits}</strong>
-        </p>
-        <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#BFC0CC' }}>
-          +50 free credits every day you log in
-        </p>
-      </div>
-
-      {/* Profile info (keeps your original editable style) */}
-      <div style={{ marginTop: '1rem' }}>
-        <p><strong>Email:</strong> {user?.email}</p>
-        {profile?.username && <p><strong>Username:</strong> {profile.username}</p>}
-        {profile?.bio && <p><strong>Bio:</strong> {profile.bio}</p>}
-        {profile?.avatar_url && (
-          <img
-            src={profile.avatar_url}
-            alt="Profile"
-            style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', marginTop: '1rem' }}
-          />
-        )}
-      </div>
-
-      {/* Placeholder for stories / edit buttons – keep whatever you already had here */}
-      <div style={{ marginTop: '2rem' }}>
         <button
-          onClick={() => router.push('/edit-profile')}
+          onClick={() => router.back()}
           style={{
-            background: '#9E092B',
+            position: 'absolute',
+            top: '1rem',
+            left: '1rem',
+            background: 'rgba(0,0,0,0.6)',
             color: '#fff',
             border: 'none',
-            padding: '0.75rem 1.5rem',
+            padding: '0.5rem 1rem',
             borderRadius: '8px',
             cursor: 'pointer'
           }}
         >
+          ← Back
+        </button>
+      </div>
+
+      <div style={{ padding: '0 1rem', marginTop: '-60px', position: 'relative' }}>
+        <img
+          src={profile?.avatar_url || 'https://via.placeholder.com/120'}
+          alt="Profile"
+          style={{
+            width: 120,
+            height: 120,
+            borderRadius: '50%',
+            objectFit: 'cover',
+            border: '4px solid #09090D',
+            background: '#151219'
+          }}
+        />
+
+        <h1 style={{ margin: '0.75rem 0 0.25rem', color: '#A855F7' }}>
+          {profile?.username || user?.email}
+        </h1>
+        {profile?.bio && <p style={{ color: '#BFC0CC', margin: '0.25rem 0 1rem' }}>{profile.bio}</p>}
+
+        <div style={{
+          display: 'inline-block',
+          background: '#151219',
+          border: '1px solid #4B176D',
+          borderRadius: '12px',
+          padding: '0.75rem 1rem',
+          marginBottom: '1.5rem'
+        }}>
+          <span style={{ color: '#9E092B', fontWeight: 'bold' }}>{credits}</span> Credits
+          <span style={{ fontSize: '0.8rem', color: '#BFC0CC', marginLeft: '0.5rem' }}>(+50 daily)</span>
+        </div>
+
+        <button
+          onClick={() => router.push('/edit-profile')}
+          style={{
+            display: 'block',
+            background: '#9E092B',
+            color: '#fff',
+            border: 'none',
+            padding: '0.6rem 1.2rem',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            marginBottom: '2rem'
+          }}
+        >
           Edit Profile
         </button>
+      </div>
+
+      <div style={{ padding: '0 1rem 2rem' }}>
+        <h2 style={{ color: '#A855F7', marginBottom: '1rem' }}>Your Stories</h2>
+        {characters.length === 0 ? (
+          <p style={{ color: '#BFC0CC' }}>You haven’t created any stories yet.</p>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '1rem' }}>
+            {characters.map((char) => (
+              <div key={char.id} style={{ background: '#151219', borderRadius: '12px', overflow: 'hidden', border: '1px solid #333' }}>
+                {char.image_url && (
+                  <img src={char.image_url} alt={char.name} style={{ width: '100%', height: 200, objectFit: 'cover' }} />
+                )}
+                <div style={{ padding: '0.75rem' }}>
+                  <strong>{char.name}</strong>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
