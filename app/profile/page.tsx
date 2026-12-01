@@ -141,10 +141,26 @@ export default function Profile() {
             padding: '0.6rem 1.2rem',
             borderRadius: '8px',
             cursor: 'pointer',
-            marginBottom: '2rem'
+            marginBottom: '0.75rem'
           }}
         >
           Edit Profile
+        </button>
+
+        <button
+          onClick={() => router.push('/shop')}
+          style={{
+            display: 'block',
+            background: '#4B176D',
+            color: '#fff',
+            border: 'none',
+            padding: '0.6rem 1.2rem',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            marginBottom: '2rem'
+          }}
+        >
+          Shop / Credits
         </button>
       </div>
 
