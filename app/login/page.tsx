@@ -30,7 +30,7 @@ export default function Login() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#09090D', color: '#F2EDF5' }}>
       <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '360px', padding: '2rem', textAlign: 'center' }}>
         <img
-          src="https://apbydthwsxupxsqdumzl.supabase.co/storage/v1/object/public/character-images/IMG_0135.jpg"
+          src="https://apbydthwsxupxsqdumzl.supabase.co/storage/v1/object/public/character-images/IMG_0136.png"
           alt="NightBite"
           style={{ width: '100%', maxWidth: '320px', marginBottom: '1.5rem' }}
         />
