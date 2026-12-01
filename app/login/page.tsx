@@ -28,8 +28,17 @@ export default function Login() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#09090D', color: '#F2EDF5' }}>
-      <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '360px', padding: '2rem' }}>
-        <h1 style={{ color: '#A855F7', textAlign: 'center', marginBottom: '1.5rem' }}>NightBite</h1>
+      <form onSubmit={handleLogin} style={{ width: '100%', maxWidth: '360px', padding: '2rem', textAlign: 'center' }}>
+        <h1 style={{
+          fontFamily: '"Great Vibes", cursive',
+          fontSize: '3.5rem',
+          background: 'linear-gradient(90deg, #A855F7, #9E092B)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          marginBottom: '1.5rem'
+        }}>
+          NightBite
+        </h1>
 
         <input
           type="email"
@@ -56,7 +65,7 @@ export default function Login() {
           Log In
         </button>
 
-        {message && <p style={{ marginTop: '1rem', color: '#A855F7', textAlign: 'center' }}>{message}</p>}
+        {message && <p style={{ marginTop: '1rem', color: '#A855F7' }}>{message}</p>}
       </form>
     </div>
   )
