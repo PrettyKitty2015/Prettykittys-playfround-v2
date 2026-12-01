@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
+import './globals.css'
+import AgeGate from './components/AgeGate'
 
 export const metadata: Metadata = {
   title: 'NightBite',
-  description: 'Where imagination runs wild',
+  description: 'Where imagination runs wild, fantasies come alive, and every story has a little bite.',
 }
 
 export default function RootLayout({
@@ -12,11 +14,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-      </head>
-      <body style={{ margin: 0, padding: 0, background: '#09090D', color: '#F2EDF5', minHeight: '100vh' }}>
+      <body>
+        <AgeGate />
         {children}
       </body>
     </html>
