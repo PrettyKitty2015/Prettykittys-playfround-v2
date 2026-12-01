@@ -44,11 +44,11 @@ export default function Profile() {
 
       if (chars) setCharacters(chars)
 
-      await giveDailyCredits(session.user.id)
+      await giveDailyCredits(session.user.id, profileData?.membership || 'free')
       setLoading(false)
     }
 
-    async function giveDailyCredits(userId: string) {
+    async function giveDailyCredits(userId: string, membership: string) {
       const today = new Date().toISOString().split('T')[0]
 
       const { data } = await supabase
@@ -59,7 +59,11 @@ export default function Profile() {
 
       if (data?.last_credit_date === today) return
 
-      const newCredits = (data?.credits || 0) + 50
+      let amount = 50
+      if (membership === 'plus') amount = 200
+      if (membership === 'unlimited') amount = 999999
+
+      const newCredits = (data?.credits || 0) + amount
       await supabase
         .from('profiles')
         .update({ credits: newCredits, last_credit_date: today })
@@ -72,6 +76,8 @@ export default function Profile() {
   }, [router])
 
   if (loading) return <div style={{ color: '#F2EDF5', padding: '2rem' }}>Loading...</div>
+
+  const membershipLabel = profile?.membership === 'unlimited' ? 'Unlimited' : profile?.membership === 'plus' ? 'Plus' : 'Free'
 
   return (
     <div style={{ minHeight: '100vh', color: '#F2EDF5', background: '#09090D' }}>
@@ -125,10 +131,22 @@ export default function Profile() {
           border: '1px solid #4B176D',
           borderRadius: '12px',
           padding: '0.75rem 1rem',
-          marginBottom: '1.5rem'
+          marginBottom: '0.75rem'
         }}>
           <span style={{ color: '#9E092B', fontWeight: 'bold' }}>{credits}</span> Credits
-          <span style={{ fontSize: '0.8rem', color: '#BFC0CC', marginLeft: '0.5rem' }}>(+50 daily)</span>
+        </div>
+
+        <div style={{
+          display: 'inline-block',
+          background: '#151219',
+          border: '1px solid #9E092B',
+          borderRadius: '12px',
+          padding: '0.5rem 1rem',
+          marginLeft: '0.75rem',
+          marginBottom: '1.5rem',
+          fontSize: '0.9rem'
+        }}>
+          {membershipLabel}
         </div>
 
         <button
